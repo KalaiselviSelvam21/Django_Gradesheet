@@ -1,0 +1,52 @@
+{% extends 'results/base.html' %}
+{% block title %}Add Result - ResultTrack{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-plus-circle me-2"></i>Add Student Result
+            </div>
+            <div class="card-body p-4">
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Select Student</label>
+                        {{ form.student }}
+                        {% if form.student.errors %}
+                            <div class="text-danger small mt-1">{{ form.student.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Subject</label>
+                        {{ form.subject }}
+                        {% if form.subject.errors %}
+                            <div class="text-danger small mt-1">{{ form.subject.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Score <span class="text-muted fw-normal">(0–100)</span></label>
+                        {{ form.score }}
+                        {% if form.score.errors %}
+                            <div class="text-danger small mt-1">{{ form.score.errors.0 }}</div>
+                        {% endif %}
+                        <div class="form-text">Score ≥ 50 = <span class="text-success fw-semibold">Pass</span> &nbsp;|&nbsp; Score &lt; 50 = <span class="text-danger fw-semibold">Fail</span></div>
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i>Save Result
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="text-center mt-3">
+            <a href="{% url 'add_student' %}" class="btn btn-outline-secondary btn-sm">
+                <i class="fas fa-user-plus me-1"></i>Add a New Student First
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
